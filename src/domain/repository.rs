@@ -20,7 +20,7 @@ pub trait BengkelRepository: Send + Sync {
         &self,
         latitude: f64,
         longitude: f64,
-        radius_in_meter: f64,
+        radius_meter: f64,
         limit: i64
     ) -> Result<Vec<(Bengkel, f64)>, RepositoryError>; // kembalikan jarak dan bengkel
 }

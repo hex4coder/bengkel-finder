@@ -1,0 +1,1 @@
+DELETE FROM bengkel WHERE id = $1
