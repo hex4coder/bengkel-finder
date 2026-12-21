@@ -4,6 +4,7 @@ use axum::{Router, routing::get};
 use crate::infrastructure::database;
 
 mod infrastructure;
+mod domain;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
