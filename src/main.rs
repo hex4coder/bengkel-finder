@@ -5,6 +5,7 @@ use crate::infrastructure::database;
 
 mod infrastructure;
 mod domain;
+mod application;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
