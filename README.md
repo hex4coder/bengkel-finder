@@ -1,4 +1,3 @@
-```markdown
 # bengkel-finder
 
 Backend untuk mencari bengkel terdekat dari posisi pengendara. Dibangun dengan Rust, Axum, SQLx, dan PostgreSQL + PostGIS, dengan arsitektur Clean Architecture.
@@ -12,15 +11,15 @@ Backend untuk mencari bengkel terdekat dari posisi pengendara. Dibangun dengan R
 
 ## Teknologi
 
-| Kebutuhan       | Library / Tool                     |
-| --------------- | ---------------------------------- |
-| Web framework   | Axum 0.7                           |
-| Database        | PostgreSQL 16 + PostGIS 3.4        |
-| Akses database  | SQLx 0.8                           |
-| Async runtime   | Tokio                              |
-| Serialisasi     | Serde                              |
-| Environment     | dotenvy                            |
-| Error handling  | anyhow                             |
+| Kebutuhan      | Library / Tool              |
+| -------------- | --------------------------- |
+| Web framework  | Axum 0.7                    |
+| Database       | PostgreSQL 16 + PostGIS 3.4 |
+| Akses database | SQLx 0.8                    |
+| Async runtime  | Tokio                       |
+| Serialisasi    | Serde                       |
+| Environment    | dotenvy                     |
+| Error handling | anyhow                      |
 
 ## Prasyarat
 
@@ -29,8 +28,7 @@ Backend untuk mencari bengkel terdekat dari posisi pengendara. Dibangun dengan R
 
 ## Struktur Folder
 
-```
-
+```text
 bengkel-finder/
 ├── Cargo.toml
 ├── .env                           # DATABASE_URL (jangan di-commit)
@@ -72,12 +70,11 @@ bengkel-finder/
         ├── handlers.rs            # Handler: parsing request, panggil service
         ├── dto.rs                 # Bentuk request dan response JSON
         └── error.rs               # Mapping error ke HTTP status code
-
 ```
 
 ### Alur dependensi
 
-```
+```text
 http  ──►  application  ──►  domain  ◄──  infrastructure
                                  ▲
                 main.rs (merakit semuanya)
@@ -129,14 +126,14 @@ SQLX_OFFLINE=true cargo build
 
 Base URL: `http://localhost:3000`
 
-| Method | Endpoint                | Deskripsi                              |
-| ------ | ----------------------- | -------------------------------------- |
-| POST   | `/bengkel`              | Tambah bengkel baru                    |
-| GET    | `/bengkel`              | Ambil semua bengkel                    |
-| GET    | `/bengkel/nearby`       | Cari bengkel terdekat dari koordinat   |
-| GET    | `/bengkel/:id`          | Ambil satu bengkel berdasarkan id      |
-| PUT    | `/bengkel/:id`          | Ubah data bengkel                      |
-| DELETE | `/bengkel/:id`          | Hapus bengkel                          |
+| Method | Endpoint          | Deskripsi                            |
+| ------ | ----------------- | ------------------------------------ |
+| POST   | `/bengkel`        | Tambah bengkel baru                  |
+| GET    | `/bengkel`        | Ambil semua bengkel                  |
+| GET    | `/bengkel/nearby` | Cari bengkel terdekat dari koordinat |
+| GET    | `/bengkel/:id`    | Ambil satu bengkel berdasarkan id    |
+| PUT    | `/bengkel/:id`    | Ubah data bengkel                    |
+| DELETE | `/bengkel/:id`    | Hapus bengkel                        |
 
 ### POST `/bengkel`
 
@@ -183,16 +180,16 @@ Response `200 OK`:
 
 Query parameter:
 
-| Parameter   | Tipe   | Wajib | Default | Keterangan                          |
-| ----------- | ------ | ----- | ------- | ----------------------------------- |
-| `latitude`  | float  | ya    | -       | Lintang posisi pengendara           |
-| `longitude` | float  | ya    | -       | Bujur posisi pengendara             |
-| `radius`    | float  | tidak | 5000    | Radius pencarian dalam meter        |
-| `limit`     | integer| tidak | 10      | Jumlah maksimal hasil               |
+| Parameter   | Tipe    | Wajib | Default | Keterangan                   |
+| ----------- | ------- | ----- | ------- | ---------------------------- |
+| `latitude`  | float   | ya    | -       | Lintang posisi pengendara    |
+| `longitude` | float   | ya    | -       | Bujur posisi pengendara      |
+| `radius`    | float   | tidak | 5000    | Radius pencarian dalam meter |
+| `limit`     | integer | tidak | 10      | Jumlah maksimal hasil        |
 
 Contoh:
 
-```
+```http
 GET /bengkel/nearby?latitude=-5.1477&longitude=119.4327&radius=5000&limit=10
 ```
 
@@ -233,11 +230,11 @@ Semua error dikembalikan dalam format JSON:
 }
 ```
 
-| Status | Penyebab                                              |
-| ------ | ----------------------------------------------------- |
+| Status | Penyebab                                                       |
+| ------ | -------------------------------------------------------------- |
 | 400    | Validasi gagal (nama/lokasi kosong, koordinat di luar rentang) |
-| 404    | Data tidak ditemukan                                  |
-| 500    | Kesalahan database                                    |
+| 404    | Data tidak ditemukan                                           |
+| 500    | Kesalahan database                                             |
 
 ## Validasi Input
 
@@ -254,10 +251,4 @@ File `api.http` di root project berisi contoh request untuk setiap endpoint. Di 
 - [ ] Autentikasi user (registrasi, login, JWT)
 - [ ] Proteksi route yang mengubah data
 - [ ] Logging dengan `tracing`
-- [ ] Integrasi layanan routing (OSRM) untuk jarak tempuh di jalan
-- [ ] Seeding data bengkel awal
-
-## Lisensi
-
-Belum ditentukan.
-```
+- [ ] Integrasi layanan routing (OSRM) untuk jarak
