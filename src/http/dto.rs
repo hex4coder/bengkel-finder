@@ -6,7 +6,6 @@ use crate::domain::bengkel::Bengkel;
 
 #[derive(Deserialize)]
 pub struct BengkelRequest {
-    pub id: i64,
     pub nama: String,
     pub lokasi: String,
     pub latitude: f64,

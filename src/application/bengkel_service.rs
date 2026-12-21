@@ -40,7 +40,7 @@ impl BengkelService {
     ) -> Result<Bengkel, String> {
         let mut bengkel = Bengkel::new(nama, lokasi, latitude, longitude)?;
         bengkel.id = id;
-        let ok = self.repo.update(id, &bengkel).await.map_err(|e| format!("{e:?}"))?;
+        let ok = self.repo.update(&bengkel).await.map_err(|e| format!("{e:?}"))?;
         if ok {
             Ok(bengkel)
         } else {

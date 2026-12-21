@@ -1,7 +1,6 @@
 use std::sync::Arc;
 
 use anyhow::Ok;
-use axum::{Router, routing::get};
 
 use crate::{application::bengkel_service::BengkelService, http::{routes, state::AppState}, infrastructure::{database, postgre_bengkel_repository::PostgreBengkelRepository}};
 

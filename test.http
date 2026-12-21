@@ -1,0 +1,33 @@
+### Tambah bengkel
+POST http://localhost:3000/bengkel
+Content-Type: application/json
+
+{
+  "nama": "Bengkel Maju Jaya",
+  "lokasi": "Jl. Sultan Hasanuddin, Makassar",
+  "latitude": -5.1477,
+  "longitude": 119.4327
+}
+
+### Daftar semua bengkel
+GET http://localhost:3000/bengkel
+
+### Ambil satu bengkel (ganti 1 dengan id yang ada)
+GET http://localhost:3000/bengkel/1
+
+### Update bengkel
+PUT http://localhost:3000/bengkel/1
+Content-Type: application/json
+
+{
+  "nama": "Bengkel Maju Jaya Cabang",
+  "lokasi": "Jl. Perintis Kemerdekaan, Makassar",
+  "latitude": -5.1620,
+  "longitude": 119.4480
+}
+
+### Cari bengkel terdekat
+GET http://localhost:3000/bengkel/nearby?latitude=-5.1477&longitude=119.4327&radius=5000&limit=10
+
+### Hapus bengkel
+DELETE http://localhost:3000/bengkel/1

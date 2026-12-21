@@ -92,7 +92,7 @@ impl BengkelRepository for PostgreBengkelRepository {
     }
 
 
-    async fn update(&self, id: i64, bengkel: &Bengkel) -> Result<bool, RepositoryError> {
+    async fn update(&self, bengkel: &Bengkel) -> Result<bool, RepositoryError> {
 let result = sqlx::query_file!(
             "src/infrastructure/sql/bengkel/update.sql",
             bengkel.nama,
